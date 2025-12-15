@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile | Nguyễn Nhật Anh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0a0a0a;           /* Nền tối */
+      --card: #121212;         /* Card */
+      --text: #f3f3f3;         /* Chữ chính */
+      --muted: #b8b8b8;        /* Chữ phụ */
+      --line: #2a2a2a;         /* Đường kẻ */
+      --accent: #ffffff;       /* Nhấn trắng */
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      background: radial-gradient(1200px 600px at 10% 0%, #111 0%, #0b0b0b 48%, #000 100%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin:0;
+      line-height:1.6;
+    }
+    .container{
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    /* Header */
+    .header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      padding:28px;
+      background: linear-gradient(180deg, #141414, #0f0f0f);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      backdrop-filter: blur(6px);
+      z-index: 5;
+    }
+    .brand{
+      display:flex; align-items:center; gap:18px;
+    }
+    .avatar{
+      width:64px; height:64px; border-radius:50%;
+      background: conic-gradient(from 180deg, #333 0deg, #111 120deg, #222 240deg, #111 360deg);
+      border: 2px solid #222;
+      box-shadow: inset 0 0 30px rgba(255,255,255,0.04);
+    }
+    .title h1{
+      margin:0;
+      font-size: 1.35rem;
+      letter-spacing: 0.2px;
+      font-weight: 600;
+    }
+    .title p{
+      margin:2px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .nav{
+      display:flex; gap:12px; flex-wrap:wrap;
+    }
+    .chip{
+      padding:10px 14px;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      background: #0d0d0d;
+      text-decoration:none;
+      font-size: 0.92rem;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      border-color: #3a3a3a;
+      background: #141414;
+    }
+
+    /* Grid cards */
+    .grid{
+      margin-top: 26px;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+    .card{
+      background: linear-gradient(180deg, #121212, #0e0e0e);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card h2{
+      margin:0 0 14px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: .3px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 10px;
+    }
+
+    /* Info list */
+    .info{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 16px;
+    }
+    @media (max-width: 640px){
+      .info{ grid-template-columns: 1fr; }
+    }
+    .item{
+      padding:12px 14px;
+      border:1px solid #1a1a1a;
+      border-radius: 10px;
+      background: #0c0c0c;
+    }
+    .label{
+      color: var(--muted);
+      font-size:.9rem;
+      margin-bottom: 6px;
+    }
+    .value{
+      font-size:1.02rem;
+      color: var(--text);
+    }
+
+    /* Timeline */
+    .timeline{
+      position: relative;
+      padding-left: 26px;
+      margin-top: 6px;
+    }
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:8px; top:0; bottom:0;
+      width:2px; background:#1f1f1f;
+    }
+    .stage{
+      position: relative;
+      margin: 16px 0;
+      padding: 12px 14px 12px 18px;
+      border:1px solid #1a1a1a;
+      border-radius: 12px;
+      background: #0c0c0c;
+    }
+    .stage::before{
+      content:"";
+      position:absolute;
+      left:-18px; top:16px;
+      width:10px; height:10px; border-radius:50%;
+      background: #eaeaea;
+      box-shadow: 0 0 0 4px #0c0c0c;
+      border: 1px solid #2a2a2a;
+    }
+    .stage .year{
+      color:#fff; font-weight:600; letter-spacing:.4px;
+    }
+    .stage .desc{
+      color: var(--muted);
+      margin-top:4px;
+    }
+
+    /* Interests */
+    .list{
+      display:flex; flex-direction:column; gap:10px;
+      margin-top:6px;
+    }
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border:1px solid #1a1a1a;
+      border-radius: 999px;
+      background:#0c0c0c;
+      width: fit-content;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background:#fff;
+      filter: grayscale(100%);
+    }
+
+    /* Contact */
+    .contact{
+      display:grid; gap:10px;
+      margin-top: 8px;
+    }
+    .contact a, .contact div{
+      display:flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border:1px solid #1a1a1a;
+      border-radius: 10px;
+      background:#0c0c0c;
+      color: var(--text);
+      text-decoration:none;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .contact a:hover{
+      border-color:#3a3a3a;
+      transform: translateY(-1px);
+    }
+    .tag{
+      font-size:.88rem; color: var(--muted);
+    }
+
+    /* Footer */
+    .footer{
+      margin-top: 24px;
+      padding: 18px 24px;
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: #0e0e0e;
+    }
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      color: #dcdcdc;
+      font-size: .95rem;
+    }
+    .btn{
+      padding:10px 16px;
+      border:1px solid #2a2a2a;
+      border-radius: 999px;
+      background: #111;
+      color: var(--text);
+      text-decoration:none;
+      font-weight:600;
+      letter-spacing:.3px;
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+    .btn:hover{
+      background:#141414;
+      border-color:#3a3a3a;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+      <div class="avatar">
+        <img src="images/nhatanh_avatar.jpg" alt="Nguyễn Nhật Anh" style="width:100%; height:100%; object-fit:cover; border-radius:50%;" />
+      </div>
+        <div class="title">
+          <h1>Nguyễn Nhật Anh</h1>
+          <p>Sinh viên Khoa Công nghệ Thông tin · ĐH Sư Phạm TP.HCM</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Điều hướng">
+        <a class="chip" href="#thong-tin">Thông tin</a>
+        <a class="chip" href="#muc-tieu">Lộ trình</a>
+        <a class="chip" href="#so-thich">Sở thích</a>
+        <a class="chip" href="#lien-he">Liên hệ</a>
+      </nav>
+    </header>
+
+    <!-- Main grid -->
+    <main class="grid">
+      <!-- Left column -->
+      <section class="card" id="thong-tin">
+        <h2>Thông tin cá nhân</h2>
+        <div class="info">
+          <div class="item">
+            <div class="label">Họ tên</div>
+            <div class="value">Nguyễn Nhật Anh</div>
+          </div>
+          <div class="item">
+            <div class="label">Mã số sinh viên</div>
+            <div class="value">51.01.104.127</div>
+          </div>
+          <div class="item">
+            <div class="label">Trường</div>
+            <div class="value">Đại học Sư Phạm TP.HCM</div>
+          </div>
+          <div class="item">
+            <div class="label">Khoa</div>
+            <div class="value">Công nghệ Thông tin</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right column -->
+      <section class="card" id="so-thich">
+        <h2>Sở thích</h2>
+        <div class="list">
+          <div class="pill"><span class="dot"></span><span>Nghe nhạc</span></div>
+          <div class="pill"><span class="dot"></span><span>Xem phim</span></div>
+        </div>
+      </section>
+
+      <!-- Timeline goals -->
+      <section class="card" id="muc-tieu" style="grid-column: 1 / -1;">
+        <h2>Lộ trình học tập</h2>
+        <div class="timeline">
+          <div class="stage">
+            <div class="year">Năm 1</div>
+            <div class="desc">Mục tiêu GPA 3.2; học thêm tiếng Trung và tiếng Anh để cải thiện nền tảng ngôn ngữ.</div>
+          </div>
+          <div class="stage">
+            <div class="year">Năm 2</div>
+            <div class="desc">Học các ngôn ngữ lập trình phổ biến phù hợp nhu cầu tuyển dụng (ví dụ: JavaScript, Java, Python, C#).</div>
+          </div>
+          <div class="stage">
+            <div class="year">Năm 3</div>
+            <div class="desc">Thực tập thực chiến, tham gia dự án thực tế để tích lũy kinh nghiệm và xây dựng portfolio.</div>
+          </div>
+          <div class="stage">
+            <div class="year">Năm 4</div>
+            <div class="desc">Hoàn thành đồ án tốt nghiệp và kết thúc 4 năm đại học với năng lực sẵn sàng đi làm.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="card" id="lien-he">
+        <h2>Thông tin liên hệ</h2>
+        <div class="contact">
+          <div>
+            <span class="tag">SĐT</span>
+            <strong>0369752607</strong>
+          </div>
+          <a href="#" title="Zalo: Nguyễn Nhật Anh">
+            <span class="tag">Zalo</span>
+            <strong>Nguyễn Nhật Anh</strong>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
